@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto de MySQL</title>
+    <link rel="stylesheet" href="mysqlcdt.css">
+ 
+</head>
+
+<body>
+    <header id="cabecalho">
+        <h1>Banco de Dados <span class="pyt">MySQL</span></h1>
+        <p>Desenvolvido durante meu curso de Engenharia de Software</p>
+    </header>
+
+    <main>
+        <!-- Projeto 1 -->
+        <section class="projeto" id="um">
+            <h2>Locadora de Veículos</h2>
+            <div class="codigo">
+           <span class="p">
+                                        Com base no Modelo Relacional da imagem, foi implementado
+                                        um banco de dados utilizando SQL no MySQL Workbench.
+</span> 
+
+                <img src="sqlimg1.png" alt="Modelo Lógico">
+create database LocadoraVeiculos;
+use LocadoraVeiculos;
+
+create table Cliente (
+idCliente int not null ,
+CPF varchar(20) not null,
+nome varchar(50) not null,
+telefone varchar(20) not null,
+email varchar(50) not null,
+endereco varchar(100) not null,
+constraint pkCliente primary key (idCliente)
+);
+
+create table Pagamento(
+idPagamento int not null,
+forma enum('Cartão','Pix','Dinheiro') not null,
+dataPagamento date not null,
+valorTotal decimal(7,2) not null,
+estado enum('Pago', 'Pendente') not null,
+constraint pkPagamento primary key (idPagamento)
+);
+
+create table Locacao(
+idLocacao int not null,
+idCliente int not null,
+idPagamento int not null,
+dataInicio date not null,
+dataFim date not null,
+constraint pkLocacao primary key (idLocacao),
+constraint fkCliente foreign key (idCliente) references Cliente(idCliente),
+constraint fkPagamento foreign key (idPagamento) references
+Pagamento(idPagamento)
+);
+
+create table Veiculo(
+idVeiculo int not null,
+modelo varchar(50) not null,
+marca varchar(50) not null,
+ano int not null,
+placa varchar(10) not null,
+valorDiaria decimal(7,2) not null,
+estado enum('Disponível','Alugado','Manutenção') not null,
+constraint pkVeiculo primary key(idVeiculo)
+);
+
+create table Manutencao(
+idManutencao int not null,
+idVeiculo int not null,
+descricao varchar(100) not null,
+dataManutencao date not null,
+custo decimal(7,2) not null,
+constraint pkManutencao primary key(idManutencao),
+constraint fkVeiculo_Manutencao foreign key (idVeiculo) references Veiculo(idVeiculo)
+);
+
+create table LocacaoVeiculo(
+idLocacao int not null,
+idVeiculo int not null,
+constraint pkLocacaoVeiculo primary key(idLocacao, idVeiculo),
+constraint fkLocacao foreign key(idLocacao) references Locacao(idLocacao),
+constraint fkVeiculo foreign key(idVeiculo) references Veiculo(idVeiculo));
+</span> 
+
+            </div>
+           
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Joás de A. Carvalho</p>
+    </footer>
+
+</body>
+
+</html>

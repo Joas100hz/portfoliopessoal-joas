@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projetos em Python</title>
+    <link rel="stylesheet" href="pythoncdt.css">
+ 
+</head>
+
+<body>
+    <header id="cabecalho">
+        <h1>Projetos<span class="pyt">Python</span></h1>
+        <p>Desenvolvidos durante meu curso de Engenharia de Software</p>
+
+         <nav>
+            <a href="#1">Projeto 1</a>
+            <a href="#2">Projeto 2</a>
+            <a href="#3">Projeto 3</a>
+        
+        </nav>
+
+    </header>
+
+    <main>
+        <!-- Projeto 1 -->
+        <section class="projeto" id="1">
+            <h2>1. Sistema de Marmitas</h2>
+            <div class="codigo">
+                # Sistema de Pedidos de Marmitas com Menu Interativo em Python
+                
+#Menu cardápio com opções de produto e mensagem de boas-vindas
+print('-------- Bem vindo! Eu sou Joas de Almeida Carvalho -------|')
+print('-' * 26, 'MENU', '-' * 26 + '-|')
+print('-' * 59 + '|')
+print('---|', 'Tamanho ','|','Bife Acebolado (BA)','|','Filé de Frango (FF)','-|')
+print('---|', '   P    ','|','    R$ 16.00       ','|','    R$ 15.00       ','-|')
+print('---|', '   M    ','|','    R$ 18.00       ','|','    R$ 17.00       ','-|')
+print('---|', '   G    ','|','    R$ 22.00       ','|','    R$ 21.00       ','-|')
+print('-' * 59 + '|')
+
+#variável acumuladora para saber o valor final da compra
+valortotal = 0
+
+#loop que realiza a compra
+while True:
+    #Primeiro loop define o sabor da marmita
+    while True:
+        sabor = input('Escolha o sabor da marmita (BA/FF): ').upper()
+
+        if sabor == 'BA':
+            sabor = 'Bife Acebolado'
+            break
+        elif sabor == 'FF':
+            sabor = 'Filé de Frango'
+
+            break
+        else:
+            print('Sabor inválido. Tente novamente!')
+
+    #Segundo loop define o tamanho da marmita
+    while True:
+        tamanho = input('Escolha o tamanho da marmita (P/M/G): ').upper()
+
+        if tamanho == 'P' or tamanho == 'M' or tamanho == 'G':
+            break
+        else:
+            print('Tamanho inválido. Tente novamente!')
+
+    #Define o valor da marmita com base no sabor e tamanho
+    valor = 0
+
+    if sabor == 'Bife Acebolado':
+        if tamanho == 'P':
+            valor = 16.00
+        elif tamanho == 'M':
+            valor = 18.00
+        else:
+            valor = 22.00
+    elif sabor == 'Filé de Frango':
+        if tamanho == 'P':
+            valor = 15.00
+        elif tamanho == 'M':
+            valor = 17.00
+        else:
+            valor = 21.00
+    valortotal += valor
+    print(f'Você pediu {sabor} no tamanho {tamanho}. Valor: R${valor}\n')
+
+    #variável que permite ter mais de um pedido
+    mais = input('Deseja mais alguma coisa? (S/N)').upper()
+    if mais == 'S':
+        continue
+    else:
+        break
+
+#resultado final com o valor da compra
+print(f'Valor total do pedido: R${valortotal}')
+
+            </div>
+             <div class="media">
+                <p>Veja o vídeo abaixo da saída do console.</p>
+                <video src="codigo1.mp4" controls></video>
+                <p>Usuário pode selecionar tipo e tamanho da marmita, ver o valor e adicionar múltiplos pedidos</p>
+            </div>
+        </section>
+
+        <!-- Projeto 2 -->
+        <section class="projeto" id="2">
+            <h2>2. Sistema de Pedidos de Camisetas</h2>
+            <div class="codigo">
+                # Calculadora Interativa de Pedido de Camisetas com Desconto e Frete
+                
+#Função que retorna o valor da camiseta de acordo com o modelo escolhido
+def escolha_modelo():
+    while True:
+        #Define o tipo de camiseta
+        print('\nEscolha o modelo ')
+        print('MCS - Manga Curta Simples')
+        print('MLS - Manga Longa Simples')
+        print('MCE - Manga Curta Com Estampa')
+        print('MLE - Manga Longa com Estampa')
+        modelo = input('>>').upper()
+        valor = 0
+
+        #Define o valor de cada camiseta
+        if modelo == 'MCS':
+           valor = 1.80
+        elif modelo == 'MLS':
+            valor = 2.10
+        elif modelo == 'MCE':
+            valor = 2.90
+        elif modelo == 'MLE':
+            valor = 3.20
+        else:
+            print('Modelo inválido. Tente novamente!')
+            continue
+
+        return valor
+        break
+
+#variável que armazena o valor da função escolha_modelo
+camiseta = escolha_modelo()
+
+#Função que retorna o valor a pagar com desconto com base na quantidade pedida
+def escolha_num():
+    global camiseta
+
+    while True:
+        #Testa se o valor foi inserido corretamente com números
+        try:
+            #Define a quantidade de produtos
+            numero = int(input('Informe a quantidade: '))
+        except ValueError:
+            print('Digite a quantidade em números!')
+            continue
+
+        #Calcula o desconto
+        desconto = 0
+        if numero < 20:
+            desconto = 0/100
+        elif numero >= 20 and numero < 200:
+            desconto = 5/100
+        elif numero >= 200 and numero <2000:
+            desconto = 7/100
+        elif numero >= 2000 and numero <= 20000:
+            desconto = 12/100
+        else:
+            print('Não aceitamos pedidos com mais que 20000 unidades')
+            continue
+        #Calcula o valor do pedido
+        valor = (numero * camiseta)
+
+        #Calcula o valor descontado
+        return valor - (valor * desconto)
+        break
+
+
+#Função que retorna o valor a pagar com frete com base no tipo de frete
+def frete():
+    while True:
+        #Define o tipo de frete
+        print('Escolha o tipo de frete: ')
+        print('0 - Retirar o pedido na fábrica | R$ 0.00')
+        print('1 - Frete por transportadora    | R$ 100,00')
+        print('2 - Frete por Sedex             | R$ 200,00')
+        try:
+            frete = int(input('>> '))
+        except ValueError:
+            print('Digite "0", "1" ou "2". Tente novamente!')
+            continue
+        #Define o preço do frete
+        valor = 0
+        if frete == 0:
+            valor = 0
+        elif frete == 1:
+            valor = 100
+        elif frete == 2:
+            valor = 200
+        else:
+            print('Digite 0, 1 ou 2. Tente novamente!')
+            continue
+        return valor
+        break
+
+
+#Variáveis para calcular o valor total
+quantidade = escolha_num()
+frete = frete()
+
+#Cálculo do valor total
+valor_total = quantidade + frete
+
+print(f'\nO valor total da compra é: {valor_total}')
+
+            </div>
+            <div class="media">
+                <p>Veja o vídeo abaixo da saída do console.</p>
+                <video src="codigo2.mp4" controls></video>
+                <p>Este simulador calcula valor total a pagar baseado no tipo e tamanho das camisetas e no frete.</p>
+            </div>
+        </section>
+
+        <!-- Projeto 3 -->
+        <section class="projeto" id="3">
+            <h2>3. Cadastro de Funcionários</h2>
+            <div class="codigo">
+                # Menu de cadastro de funcionários com filtro por ID e departamento.
+                #Mensagem de boas-vindas
+print('Bem vindo! Eu sou Joas de Almeida Carvalho')
+
+#Lista que armazena os dicionários com id, nome, setor e salário dos funcionários
+lista_funcionarios = []
+#Valor mínimo do id dos funcionários
+id_global = 5278274
+
+#Função que insere funcionários e seus dados
+def cadastrar_funcionario(id):
+    nome = input('Insira o nome: ')
+    setor = input('Insira o setor: ')
+    salario = float(input('Insira o salário: '))
+    func = {'id' : id,
+            'nome' : nome,
+            'setor' : setor,
+            'salario' : salario}
+    lista_funcionarios.append(func.copy())
+
+#Função que exibe os dados inseridos do funcionário cadastrado
+def consultar_funcionario():
+    while True:
+        #Menu de consulta
+        print('Escolha o tipo da consulta:')
+        print('1 - Consultar Todos')
+        print('2 - Consultar por Id')
+        print('3 - Consultar por Setor')
+        print('4 - Voltar ao Menu')
+        consulta = int(input('>> '))
+
+        #Retorna os dados
+        if consulta == 1:
+            for i in lista_funcionarios:
+                print(i)
+        elif consulta == 2:
+            id_func = int(input('Digite o id do funcionário: '))
+            for funcionario in lista_funcionarios:
+                if funcionario['id'] == id_func:
+                    print(funcionario)
+        elif consulta == 3:
+            setor = input('Digite o setor do funcionário: ').upper()
+            for funcionario in lista_funcionarios:
+                if funcionario['setor'].upper() == setor:
+                    print(funcionario)
+        elif consulta == 4:
+            return
+        else:
+            print('Opção inválida! Tente novamente!')
+            continue
+
+#Função que remove um funcionário cadastrado
+def remover_funcionario():
+    while True:
+        #Define o id do funcionário a ser removido
+        id_func = int(input('Digite o id do funcionário: '))
+
+        #emove um funcionário pelo id
+        for funcionario in lista_funcionarios:
+            if  id_func == funcionario['id']:
+                lista_funcionarios.remove(funcionario)
+                print('Funcionário removido!')
+
+                break
+
+        #Retorna ao começo se o id for inválido
+        else:
+            print('Id inválido! Tente novamente!')
+            continue
+
+        break
+
+
+#Menu de opções
+while True:
+    print('-'*60)
+    print('-'*23+'MENU PRINCIPAL'+'-'*23)
+    print('O que deseja fazer?')
+    print('1 - Cadastrar funcionários')
+    print('2 - Consultar funcionários')
+    print('3 - Remover funcionário')
+    print('4 - SAIR')
+    opcao = int(input('>> '))
+
+    if opcao == 1:
+        cadastrar_funcionario(id_global)
+        id_global +=1
+    elif opcao == 2:
+        consultar_funcionario()
+    elif opcao == 3:
+        remover_funcionario()
+    elif opcao == 4:
+        break
+    else:
+        print('Opção inválida!')
+        continue
+
+
+            </div>
+            <div class="media">
+                <p>Veja o vídeo abaixo da saída do console.</p>
+                <video src="codigo3.mp4" controls></video>
+                <p>Aplicação de console em Python que permite cadastrar, listar e remover funcionários utilizando dicionários. Permite filtrar por ID e por departamento</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Joás de A. Carvalho</p>
+    </footer>
+
+</body>
+
+</html>

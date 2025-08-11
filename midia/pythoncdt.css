@@ -1,0 +1,95 @@
+*{
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f2f4f8;
+    color: #333;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #5e1da0;
+    color: white;
+    text-align: center;
+    padding: 20px 20px;
+    border-left: 30px solid rgb(254, 218, 34);}
+
+header h1 {
+    margin-bottom: 11px;
+    font-size: 260%;
+    padding-bottom: 0px;
+}
+
+.pyt{
+    color: rgb(254, 218, 34);
+}
+
+a:hover {
+    background-color: aliceblue;
+    color: rgb(255, 218, 34);
+    transition: 0.34s;
+}
+
+header a {
+    text-decoration: none;
+    padding: 10px 10px;
+    font-weight: bold;
+    color: white;
+    font-size: 22px;
+}
+
+
+main {
+    max-width: 900px;
+    margin: auto;
+    margin-top: 20px;
+    padding: 20px;
+}
+
+section.projeto {
+    background: white;
+    padding: 30px;
+    margin-bottom: 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+}
+
+section.projeto h2 {
+    margin-top: 0;
+    color: #5e1da0;
+}
+
+.codigo {
+    background-color: #f0f0f0;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-family: monospace;
+    white-space: pre-wrap;
+    margin-bottom: 10px;
+}
+
+.media {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.media img,
+.media video {
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+footer {
+    text-align: center;
+    background-color: #5e1da0;
+    color: white;
+    padding: 30px;
+    margin-top: 40px;
+}
